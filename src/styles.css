@@ -1,0 +1,145 @@
+@import 'tailwindcss' source('../');
+
+@import 'tw-animate-css';
+
+@custom-variant dark (&:is(.dark *));
+
+body {
+  @apply m-0;
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+code {
+  font-family:
+    source-code-pro, Menlo, Monaco, Consolas, 'Courier New', monospace;
+}
+
+:root {
+  --font-body: 'Barlow', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-heading: 'Barlow Condensed', 'Barlow', system-ui, sans-serif;
+  --content-width: 80rem;
+  --reading-width: 42rem;
+  --background: oklch(0.165 0.035 266);
+  --foreground: oklch(0.97 0.01 260);
+  --card: oklch(0.205 0.04 266);
+  --card-foreground: oklch(0.97 0.01 260);
+  --popover: oklch(0.22 0.04 266);
+  --popover-foreground: oklch(0.97 0.01 260);
+  --primary: oklch(0.7 0.17 248);
+  --primary-foreground: oklch(0.16 0.04 266);
+  --secondary: oklch(0.265 0.045 266);
+  --secondary-foreground: oklch(0.95 0.01 260);
+  --muted: oklch(0.245 0.04 266);
+  --muted-foreground: oklch(0.74 0.03 262);
+  --accent: oklch(0.3 0.05 266);
+  --accent-foreground: oklch(0.97 0.01 260);
+  --win: oklch(0.88 0.19 128);
+  --win-foreground: oklch(0.2 0.05 140);
+  --destructive: oklch(0.63 0.21 25);
+  --destructive-foreground: oklch(0.98 0 0);
+  --border: oklch(0.31 0.045 266);
+  --input: oklch(0.34 0.045 266);
+  --ring: oklch(0.7 0.17 248);
+  --chart-1: oklch(0.7 0.17 248);
+  --chart-2: oklch(0.88 0.19 128);
+  --chart-3: oklch(0.72 0.16 300);
+  --chart-4: oklch(0.82 0.15 80);
+  --chart-5: oklch(0.65 0.2 20);
+  --console-e1: oklch(0.7 0.17 248);
+  --console-e4: oklch(0.74 0.15 300);
+  --gold: oklch(0.84 0.14 85);
+  --radius: 0.75rem;
+  --sidebar: oklch(0.2 0.04 266);
+  --sidebar-foreground: oklch(0.97 0.01 260);
+  --sidebar-primary: oklch(0.7 0.17 248);
+  --sidebar-primary-foreground: oklch(0.16 0.04 266);
+  --sidebar-accent: oklch(0.265 0.045 266);
+  --sidebar-accent-foreground: oklch(0.97 0.01 260);
+  --sidebar-border: oklch(0.31 0.045 266);
+  --sidebar-ring: oklch(0.7 0.17 248);
+}
+
+@theme inline {
+  --font-sans: var(--font-body);
+  --font-display: var(--font-heading);
+  --container-content: var(--content-width);
+  --container-reading: var(--reading-width);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-console-e1: var(--console-e1);
+  --color-console-e4: var(--console-e4);
+  --color-gold: var(--gold);
+  --color-win: var(--win);
+  --color-win-foreground: var(--win-foreground);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+@layer base {
+  body {
+    background-image:
+      radial-gradient(60rem 30rem at 85% -10%, oklch(0.7 0.17 248 / 0.18), transparent 60%),
+      radial-gradient(40rem 24rem at -10% 10%, oklch(0.72 0.16 300 / 0.12), transparent 60%);
+    background-attachment: fixed;
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-heading);
+    letter-spacing: 0.01em;
+  }
+}
+
+.pitch-lines {
+  background-image:
+    linear-gradient(oklch(1 0 0 / 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, oklch(1 0 0 / 0.04) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
